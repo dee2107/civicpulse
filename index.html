@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CivicPulse summarizes unstructured community feedback into prioritized civic themes."
+    />
+    <title>CivicPulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CP</span>
+          <div>
+            <strong>CivicPulse</strong>
+            <span>Feedback intelligence</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="#ingest" class="active">Ingest</a>
+          <a href="#themes">Themes</a>
+          <a href="#brief">Brief</a>
+        </nav>
+
+        <div class="sidebar-panel">
+          <span class="eyebrow">Pilot Ready</span>
+          <strong>Built for nonprofit staff</strong>
+          <p>Paste survey comments, meeting notes, call logs, or intake forms and get a readable action brief.</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Community Feedback Summarization Tool</p>
+            <h1>CivicPulse</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="file-button" for="feedbackFile" title="Upload a .txt or .csv file">
+              <span aria-hidden="true">↑</span>
+              Upload
+            </label>
+            <input id="feedbackFile" type="file" accept=".txt,.csv,text/plain,text/csv" />
+            <button id="sampleButton" class="secondary-button" type="button" title="Load sample resident feedback">
+              <span aria-hidden="true">◎</span>
+              Sample
+            </button>
+          </div>
+        </header>
+
+        <section class="workbench" id="ingest">
+          <div class="input-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Source Feedback</p>
+                <h2>Paste raw community submissions</h2>
+              </div>
+              <span id="submissionCount" class="count-pill">0 items</span>
+            </div>
+            <textarea
+              id="feedbackInput"
+              spellcheck="true"
+              placeholder="Paste one comment per line. Example: The bus stop near Maple Street needs lighting and the crosswalk signal is too short for seniors."
+            ></textarea>
+            <div class="input-actions">
+              <button id="analyzeButton" class="primary-button" type="button">
+                <span aria-hidden="true">↯</span>
+                Analyze feedback
+              </button>
+              <button id="clearButton" class="ghost-button" type="button">
+                <span aria-hidden="true">×</span>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <section class="summary-panel" aria-live="polite">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Pulse Snapshot</p>
+                <h2>What changed after analysis</h2>
+              </div>
+            </div>
+            <div class="metric-grid">
+              <div class="metric">
+                <span id="metricThemes">0</span>
+                <p>themes</p>
+              </div>
+              <div class="metric">
+                <span id="metricUrgent">0</span>
+                <p>urgent notes</p>
+              </div>
+              <div class="metric">
+                <span id="metricSentiment">Neutral</span>
+                <p>tone</p>
+              </div>
+            </div>
+            <div class="visual-card">
+              <canvas id="pulseCanvas" width="640" height="280" aria-label="Theme priority visualization"></canvas>
+            </div>
+          </section>
+        </section>
+
+        <section class="content-grid" id="themes">
+          <div class="themes-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Prioritized Themes</p>
+                <h2>Ranked by frequency, urgency, and tone</h2>
+              </div>
+            </div>
+            <div id="themesList" class="themes-list empty-state">
+              <p>Add feedback and run analysis to see priority clusters.</p>
+            </div>
+          </div>
+
+          <div class="quotes-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Representative Quotes</p>
+                <h2>Comments that explain the pattern</h2>
+              </div>
+            </div>
+            <div id="quotesList" class="quotes-list empty-state">
+              <p>Quotes will appear here after analysis.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="brief-panel" id="brief">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Staff Brief</p>
+              <h2>Summary for the next team meeting</h2>
+            </div>
+            <div class="brief-actions">
+              <button id="copyButton" class="secondary-button" type="button">
+                <span aria-hidden="true">□</span>
+                Copy
+              </button>
+              <button id="exportButton" class="secondary-button" type="button">
+                <span aria-hidden="true">↓</span>
+                CSV
+              </button>
+            </div>
+          </div>
+          <article id="briefOutput" class="brief-output">
+            Run analysis to generate a concise brief with top concerns, resident impact, and suggested next steps.
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
